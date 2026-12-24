@@ -37,6 +37,11 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH = "$env:IQTA_TOOLS\mingw1310_64\bin;$env:PATH;C:\msys64\mingw64\bin"
+          # MinGW brings a python3 without https, the game's download script needs one with it
+          Remove-Item "$env:IQTA_TOOLS\mingw1310_64\opt\bin\python*.exe" -ErrorAction SilentlyContinue
+          (Get-Command python3).Source
+          python3 -c "import ssl; print(ssl.OPENSSL_VERSION)"
+          if ($LASTEXITCODE) { exit 1 }
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ `
             -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR" -DOPENSSL_ROOT_DIR=C:/ossl `
             -DQML_BOX2D_MODULE=submodule -DBUILD_SERVER=OFF -DWITH_DOWNLOAD=OFF `
