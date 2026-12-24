@@ -237,6 +237,9 @@ function showDownloadDialog(parent, properties) {
  */
 function checkForVoices(parent)
 {
+    // Trial build: there are no Turkmen voices to download, so do not interrupt the child
+    if(!GCompris.ApplicationInfo.isDownloadAllowed)
+        return;
     var messageText = qsTr("Missing sound files!") + '\n'
                 + qsTr("This activity uses language sound files, that are not yet installed on your system.")
                 + '\n';
