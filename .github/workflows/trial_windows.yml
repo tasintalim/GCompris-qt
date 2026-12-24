@@ -32,7 +32,7 @@ jobs:
           mkdir -p /c/ossl/{include,lib,bin}
           cp -r /c/msys64/mingw64/include/openssl /c/ossl/include/
           cp /c/msys64/mingw64/lib/lib{ssl,crypto}.dll.a /c/ossl/lib/
-          cp /c/msys64/mingw64/bin/lib{ssl,crypto}-3-x64.dll /c/ossl/bin/
+          cp /c/msys64/mingw64/bin/lib{ssl,crypto}-*-x64.dll /c/ossl/bin/
       - name: Build
         shell: pwsh
         run: |
