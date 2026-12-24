@@ -234,7 +234,7 @@ if(ANDROID)
   set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/android-build/libs/${ANDROID_ABI}/)
   set(GCOMPRIS_TRANSLATIONS_DIR ${CMAKE_BINARY_DIR}/${_data_dest_dir} CACHE INTERNAL "" FORCE)
   set(GCOMPRIS_RCC_DIR ${CMAKE_BINARY_DIR}/android-build/assets/${_data_dest_dir}/rcc CACHE INTERNAL "" FORCE)
-  set(ANDROID_PACKAGE "net.gcompris.full")
+  set(ANDROID_PACKAGE "net.gcompris.full.tk")
   add_subdirectory(android)
 elseif(CMAKE_HOST_APPLE)
   # MacOSX build

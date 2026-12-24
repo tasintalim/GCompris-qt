@@ -19,7 +19,7 @@
         android:name="org.qtproject.qt.android.bindings.QtApplication"
         android:extractNativeLibs="true"
         android:hardwareAccelerated="true"
-        android:label="GCompris"
+        android:label="GCompris Türkmen"
         android:requestLegacyExternalStorage="true"
         android:allowNativeHeapPointerTagging="false"
         android:allowBackup="true"

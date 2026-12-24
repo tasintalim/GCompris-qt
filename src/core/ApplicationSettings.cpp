@@ -99,7 +99,7 @@ ApplicationSettings::ApplicationSettings(const QString &configPath, QObject *par
     m_isVirtualKeyboard = m_config.value(VIRTUALKEYBOARD_KEY,
                                          ApplicationInfo::getInstance()->isMobile())
                               .toBool();
-    m_locale = m_config.value(LOCALE_KEY, GC_DEFAULT_LOCALE).toString();
+    m_locale = m_config.value(LOCALE_KEY, "tk_TM.UTF-8").toString();
     m_font = m_config.value(FONT_KEY, QLatin1String(GC_DEFAULT_FONT)).toString();
     if (m_font == QLatin1String("Andika-R.otf"))
         m_font = "Andika-R.ttf";
@@ -124,7 +124,7 @@ ApplicationSettings::ApplicationSettings(const QString &configPath, QObject *par
                                                    !ApplicationInfo::getInstance()->isMobile() && ApplicationInfo::isDownloadAllowed())
                                         .toBool();
     m_filterLevelMin = m_config.value(FILTER_LEVEL_MIN, 1).toUInt();
-    m_filterLevelMax = m_config.value(FILTER_LEVEL_MAX, 6).toUInt();
+    m_filterLevelMax = m_config.value(FILTER_LEVEL_MAX, 2).toUInt();
     m_defaultCursor = m_config.value(DEFAULT_CURSOR, false).toBool();
     m_noCursor = m_config.value(NO_CURSOR, false).toBool();
     m_baseFontSize = m_config.value(BASE_FONT_SIZE_KEY, 0).toInt();
