@@ -82,6 +82,7 @@ QtObject {
             { "text": "Swahili", "locale": "sw_TZ.UTF-8" },
             { "text": "தமிழ்", "locale": "ta_IN.UTF-8" },
             //{ "text": "ไทย", "locale": "th_TH.UTF-8" },
+            { "text": "Türkmençe", "locale": "tk_TM.UTF-8" },
             { "text": "Türkçe", "locale": "tr_TR.UTF-8" },
             { "text": "Українська", "locale": "uk_UA.UTF-8" },
             //{ "text": "中文（简体）", "locale": "zh_CN.UTF-8" },

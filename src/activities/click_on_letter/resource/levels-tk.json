@@ -1,0 +1,62 @@
+[
+    {
+        "level": 1,
+        "questions": "a|e|ä|i|o|ö|u|ü|y",
+        "answers": "a|e|ä|i|o|ö|u|ü|y"
+    },
+    {
+        "level": 2,
+        "questions": "a|e|ä|i|o|ö|u|ü|y",
+        "answers": "a|e|ä|i|o|ö|u|ü|y|ç|s|k"
+    },
+    {
+        "level": 3,
+        "questions": "a|e|ä|i|o|ö|u|ü|y",
+        "answers": "a|e|ä|i|o|ö|u|ü|y|ç|k|s|w|ý|z"
+    },
+    {
+        "level": 4,
+        "questions": "ç|g|k|p|s|ş|w|z",
+        "answers": "ç|g|k|p|s|ş|w|z"
+    },
+    {
+        "level": 5,
+        "questions": "b|d|f|g|m|n|ň|t",
+        "answers": "b|d|f|g|m|n|ň|t"
+    },
+    {
+        "level": 6,
+        "questions": "b|d|g|p|n|ň|m|u",
+        "answers": "b|d|g|p|n|ň|m|u"
+    },
+    {
+        "level": 7,
+        "questions": "i|l|t|j|ž|w|a|e",
+        "answers": "i|l|t|j|ž|w|a|e"
+    },
+    {
+        "level": 8,
+        "questions": "a|b|ç|d|e|ä|f|g",
+        "answers": "a|b|ç|d|e|ä|f|g"
+    },
+    {
+        "level": 9,
+        "questions": "h|i|j|ž|k|l|m|n",
+        "answers": "h|i|j|ž|k|l|m|n"
+    },
+    {
+        "level": 10,
+        "questions": "ň|o|ö|p|r|s|ş|t",
+        "answers": "ň|o|ö|p|r|s|ş|t"
+    },
+    {
+        "level": 11,
+        "questions": "u|ü|w|y|ý|z",
+        "answers": "u|ü|w|y|ý|z"
+    },
+    {
+        "level": 12,
+        "questions": "b|ç|d|f|g|h|j|ž|k|l|m|n|ň|p|r|s|ş|t|w|ý|z",
+        "answers": "b|ç|d|f|g|h|j|ž|k|l|m|n|ň|p|r|s|ş|t|w|ý|z"
+    }
+]

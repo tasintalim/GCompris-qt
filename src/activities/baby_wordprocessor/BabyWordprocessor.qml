@@ -343,7 +343,66 @@ ActivityBase {
             onError: (msg) => console.log("VirtualKeyboard error: " + msg);
             readonly property string newline: "\u21B2"
 
+            // The Turkmen alphabet has 8 letters more and 4 fewer than the English one
+            readonly property bool isTurkmen: ApplicationInfo.localeShort === "tk"
+
             function populate() {
+                if(isTurkmen) {
+                    layout = [
+                        [
+                            { label: "0" },
+                            { label: "1" },
+                            { label: "2" },
+                            { label: "3" },
+                            { label: "4" },
+                            { label: "5" },
+                            { label: "6" },
+                            { label: "7" },
+                            { label: "8" },
+                            { label: "9" }
+                        ],
+                        [
+                            { label: "A" },
+                            { label: "B" },
+                            { label: "Ç" },
+                            { label: "D" },
+                            { label: "E" },
+                            { label: "Ä" },
+                            { label: "F" },
+                            { label: "G" },
+                            { label: "H" },
+                            { label: "I" }
+                        ],
+                        [
+                            { label: "J" },
+                            { label: "Ž" },
+                            { label: "K" },
+                            { label: "L" },
+                            { label: "M" },
+                            { label: "N" },
+                            { label: "Ň" },
+                            { label: "O" },
+                            { label: "Ö" },
+                            { label: "P" }
+                        ],
+                        [
+                            { label: "R" },
+                            { label: "S" },
+                            { label: "Ş" },
+                            { label: "T" },
+                            { label: "U" },
+                            { label: "Ü" },
+                            { label: "W" },
+                            { label: "Y" },
+                            { label: "Ý" },
+                            { label: "Z" },
+                            { label: " " },
+                            { label: backspace },
+                            { label: newline }
+                        ]
+                    ];
+                    return;
+                }
                 layout = [
                 [
                     { label: "0" },
