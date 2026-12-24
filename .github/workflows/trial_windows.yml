@@ -10,7 +10,7 @@ concurrency:
   group: turkmen-windows
   cancel-in-progress: true
 env:
-  QT: 6.11.2
+  QT: 6.10.2 # aqtinstall 3.3.0 cannot find the 6.11 packages for Windows
 
 jobs:
   windows:
