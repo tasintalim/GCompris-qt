@@ -8910,7 +8910,7 @@ msgstr ""
 #: activities/explore_world_music/resource/board/board1.qml:60
 msgctxt "board1|"
 msgid "Italy"
-msgstr ""
+msgstr "Italiýa"
 
 #: activities/explore_world_music/resource/board/board1.qml:57
 msgctxt "board1|"
@@ -8952,7 +8952,7 @@ msgstr ""
 #: activities/explore_world_music/resource/board/board1.qml:96
 msgctxt "board1|"
 msgid "Mexico"
-msgstr ""
+msgstr "Meksika"
 
 #: activities/explore_world_music/resource/board/board1.qml:93
 msgctxt "board1|"
@@ -13265,7 +13265,7 @@ msgstr ""
 #: activities/geography/resource/board/board2_0.qml:45
 msgctxt "board2_0|"
 msgid "Mexico"
-msgstr ""
+msgstr "Meksika"
 
 #: activities/geography/resource/board/board3_0.qml:15
 msgctxt "board3_0|"
@@ -13285,7 +13285,7 @@ msgstr ""
 #: activities/geography/resource/board/board3_0.qml:38
 msgctxt "board3_0|"
 msgid "Mexico"
-msgstr ""
+msgstr "Meksika"
 
 #: activities/geography/resource/board/board3_0.qml:45
 msgctxt "board3_0|"
@@ -13390,7 +13390,7 @@ msgstr ""
 #: activities/geography/resource/board/board4_0.qml:80
 msgctxt "board4_0|"
 msgid "Brazil"
-msgstr ""
+msgstr "Braziliýa"
 
 #: activities/geography/resource/board/board4_0.qml:87
 msgctxt "board4_0|"
@@ -13440,7 +13440,7 @@ msgstr ""
 #: activities/geography/resource/board/board5_0.qml:45
 msgctxt "board5_0|"
 msgid "Finland"
-msgstr ""
+msgstr "Finlýandiýa"
 
 #: activities/geography/resource/board/board5_0.qml:52
 msgctxt "board5_0|"
@@ -13465,7 +13465,7 @@ msgstr ""
 #: activities/geography/resource/board/board5_0.qml:80
 msgctxt "board5_0|"
 msgid "Germany"
-msgstr ""
+msgstr "Germaniýa"
 
 #: activities/geography/resource/board/board5_0.qml:87
 msgctxt "board5_0|"
@@ -13485,17 +13485,17 @@ msgstr ""
 #: activities/geography/resource/board/board5_0.qml:108
 msgctxt "board5_0|"
 msgid "France"
-msgstr ""
+msgstr "Fransiýa"
 
 #: activities/geography/resource/board/board5_0.qml:115
 msgctxt "board5_0|"
 msgid "Italy"
-msgstr ""
+msgstr "Italiýa"
 
 #: activities/geography/resource/board/board5_0.qml:122
 msgctxt "board5_0|"
 msgid "Spain"
-msgstr ""
+msgstr "Ispaniýa"
 
 #: activities/geography/resource/board/board5_0.qml:129
 msgctxt "board5_0|"
@@ -13540,7 +13540,7 @@ msgstr ""
 #: activities/geography/resource/board/board6_0.qml:59
 msgctxt "board6_0|"
 msgid "Poland"
-msgstr ""
+msgstr "Polşa"
 
 #: activities/geography/resource/board/board6_0.qml:66
 msgctxt "board6_0|"
@@ -13555,7 +13555,7 @@ msgstr ""
 #: activities/geography/resource/board/board6_0.qml:80
 msgctxt "board6_0|"
 msgid "Ukraine"
-msgstr ""
+msgstr "Ukraina"
 
 #: activities/geography/resource/board/board6_0.qml:87
 msgctxt "board6_0|"
@@ -13585,7 +13585,7 @@ msgstr ""
 #: activities/geography/resource/board/board6_0.qml:122
 msgctxt "board6_0|"
 msgid "Serbia"
-msgstr ""
+msgstr "Serbiýa"
 
 #: activities/geography/resource/board/board6_0.qml:129
 msgctxt "board6_0|"
@@ -13600,7 +13600,7 @@ msgstr ""
 #: activities/geography/resource/board/board6_0.qml:143
 msgctxt "board6_0|"
 msgid "Greece"
-msgstr ""
+msgstr "Gresiýa"
 
 #: activities/geography/resource/board/board6_0.qml:150
 msgctxt "board6_0|"
@@ -15252,7 +15252,7 @@ msgctxt "HanoiReal|"
 msgid ""
 "Build the same tower in the empty area as the one you see on the right-hand "
 "side"
-msgstr ""
+msgstr "Sag tarapda görýän diňiň ýalysyny boş ýerde gur"
 
 #. Activity title
 #: activities/hexagon/ActivityInfo.qml:15
@@ -16225,7 +16225,7 @@ msgstr ""
 #, qt-format
 msgctxt "Learn_decimals|"
 msgid "Represent the quantity: %1"
-msgstr ""
+msgstr "Şunça apelsin goý: %1"
 
 #: activities/learn_decimals/Learn_decimals.qml:192
 #, qt-format
@@ -20938,22 +20938,22 @@ msgstr "Gelip çykyşy: %1"
 #: activities/piano_composition/melodies.js:18
 msgctxt "melodies|"
 msgid "America: English Lullaby"
-msgstr ""
+msgstr "Amerika: iňlis hüwdüsi"
 
 #: activities/piano_composition/melodies.js:25
 msgctxt "melodies|"
 msgid "America: Patriotic"
-msgstr ""
+msgstr "Amerika: watançylyk aýdymy"
 
 #: activities/piano_composition/melodies.js:32
 msgctxt "melodies|"
 msgid "America: Shaker Tune"
-msgstr ""
+msgstr "Amerika: şeýkerleriň heňi"
 
 #: activities/piano_composition/melodies.js:39
 msgctxt "melodies|"
 msgid "America: Nursery Rhyme"
-msgstr ""
+msgstr "Amerika: çaga goşgusy"
 
 #: activities/piano_composition/melodies.js:46
 #: activities/piano_composition/melodies.js:214
@@ -20961,33 +20961,33 @@ msgstr ""
 #: activities/piano_composition/melodies.js:228
 msgctxt "melodies|"
 msgid "Mexico"
-msgstr ""
+msgstr "Meksika"
 
 #: activities/piano_composition/melodies.js:53
 msgctxt "melodies|"
 msgid "Italy"
-msgstr ""
+msgstr "Italiýa"
 
 #: activities/piano_composition/melodies.js:60
 msgctxt "melodies|"
 msgid "Spain"
-msgstr ""
+msgstr "Ispaniýa"
 
 #: activities/piano_composition/melodies.js:67
 msgctxt "melodies|"
 msgid "German Kid's Song"
-msgstr ""
+msgstr "Nemes çaga aýdymy"
 
 #: activities/piano_composition/melodies.js:74
 msgctxt "melodies|"
 msgid "Children's Song from Brazil"
-msgstr ""
+msgstr "Braziliýadan çaga aýdymy"
 
 #: activities/piano_composition/melodies.js:81
 #: activities/piano_composition/melodies.js:95
 msgctxt "melodies|"
 msgid "Germany"
-msgstr ""
+msgstr "Germaniýa"
 
 #: activities/piano_composition/melodies.js:88
 #: activities/piano_composition/melodies.js:102
@@ -20995,63 +20995,63 @@ msgstr ""
 #: activities/piano_composition/melodies.js:130
 msgctxt "melodies|"
 msgid "France"
-msgstr ""
+msgstr "Fransiýa"
 
 #: activities/piano_composition/melodies.js:109
 #: activities/piano_composition/melodies.js:116
 msgctxt "melodies|"
 msgid "Brazil"
-msgstr ""
+msgstr "Braziliýa"
 
 #: activities/piano_composition/melodies.js:137
 #: activities/piano_composition/melodies.js:144
 msgctxt "melodies|"
 msgid "Hungary, Nursery Rhyme"
-msgstr ""
+msgstr "Wengriýa, çaga goşgusy"
 
 #: activities/piano_composition/melodies.js:151
 #: activities/piano_composition/melodies.js:158
 msgctxt "melodies|"
 msgid "Hungary, Children's Song"
-msgstr ""
+msgstr "Wengriýa, çaga aýdymy"
 
 #: activities/piano_composition/melodies.js:165
 msgctxt "melodies|"
 msgid "Serbia"
-msgstr ""
+msgstr "Serbiýa"
 
 #: activities/piano_composition/melodies.js:172
 #: activities/piano_composition/melodies.js:207
 #: activities/piano_composition/melodies.js:249
 msgctxt "melodies|"
 msgid "Britain"
-msgstr ""
+msgstr "Britaniýa"
 
 #: activities/piano_composition/melodies.js:179
 msgctxt "melodies|"
 msgid "Poland"
-msgstr ""
+msgstr "Polşa"
 
 #: activities/piano_composition/melodies.js:186
 #: activities/piano_composition/melodies.js:193
 msgctxt "melodies|"
 msgid "Greece"
-msgstr ""
+msgstr "Gresiýa"
 
 #: activities/piano_composition/melodies.js:200
 msgctxt "melodies|"
 msgid "Ukraine"
-msgstr ""
+msgstr "Ukraina"
 
 #: activities/piano_composition/melodies.js:235
 msgctxt "melodies|"
 msgid "Mexican song to break a piñata"
-msgstr ""
+msgstr "Pinýata döwülýän wagtdaky meksikan aýdymy"
 
 #: activities/piano_composition/melodies.js:242
 msgctxt "melodies|"
 msgid "Finland"
-msgstr ""
+msgstr "Finlýandiýa"
 
 #: activities/piano_composition/MelodyList.qml:70
 msgctxt "MelodyList|"
