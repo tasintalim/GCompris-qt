@@ -1,15 +1,19 @@
 P=net.gcompris.full.tk
-mkdir -p shots
-shot(){ adb exec-out screencap -p > shots/$1.png; }
-tap(){ adb shell input tap $1 $2; sleep ${3:-6}; }
-adb shell wm size
+mkdir -p shots; n=10
+shot(){ adb exec-out screencap -p > shots/$n.png; n=$((n+1)); }
+tap(){ adb shell input tap $1 $2; sleep $3; }
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb install -g out/*.apk || exit 1
 adb logcat -c
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null
-sleep 35; shot 01
-adb shell input keyevent KEYCODE_BACK; sleep 4; shot 02
-tap 80 350 5; shot 03
-tap 540 500 10; shot 04
+sleep 35; shot
+adb shell input keyevent KEYCODE_BACK; sleep 4
+for y in "$@"; do
+  tap 75 $y 6; shot
+  tap 400 420 14; shot
+  tap 540 1170 4; shot
+  adb shell input keyevent KEYCODE_BACK; sleep 5
+done
 echo "PID $(adb shell pidof $P)"
-adb logcat -d | grep -aiE "FATAL|SIGSEGV|OpenGL|EGL|GLES|RHI" | cut -c1-200 | tail -25
+adb logcat -d | grep -aiE "FATAL|SIGSEGV| E .*gcompris" | cut -c1-200 | tail -25
 true
