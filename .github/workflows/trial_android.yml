@@ -1,0 +1,145 @@
+name: Turkmen trial, Android
+# Unofficial Turkmen trial of GCompris, not made by the GCompris team.
+on:
+  push:
+    branches: [turkmen]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: turkmen
+  cancel-in-progress: true
+env:
+  QT: 6.11.2
+  QT_ARCH: android_arm64_v8a
+  ABI: arm64-v8a
+  NDK: 27.2.12479018
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: true }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/qt, key: "qt-${{ env.QT }}-${{ env.QT_ARCH }}" }
+      - name: Qt for this computer and for Android
+        run: |
+          pip install -q "aqtinstall==3.3.*"
+          M="qtmultimedia qtsensors qtgraphs qtquick3d qtshadertools qtquicktimeline"
+          if [ ! -d ~/qt/$QT/$QT_ARCH ]; then
+            aqt list-qt all_os android --modules $QT $QT_ARCH
+            aqt install-qt linux desktop $QT linux_gcc_64 -m $M -O ~/qt
+            aqt install-qt all_os android $QT $QT_ARCH -m $M -O ~/qt
+          fi
+          ls ~/qt/$QT
+          test -x ~/qt/$QT/gcc_64/bin/androiddeployqt
+      - name: Android tools
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;$NDK" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          sudo apt-get update -q && sudo apt-get install -y -q gettext
+      - name: Signing key
+        env:
+          KEY_B64: ${{ secrets.TRIAL_KEYSTORE_B64 }}
+          KEY_PW: ${{ secrets.TRIAL_KEYSTORE_PASSWORD }}
+        run: |
+          # own key from the repository secrets if there is one, else a throwaway key for this build
+          if [ -n "$KEY_B64" ]; then echo "$KEY_B64" | base64 -d > $RUNNER_TEMP/k.jks
+          else
+            KEY_PW=$(openssl rand -hex 16); echo "::add-mask::$KEY_PW"
+            keytool -genkeypair -keystore $RUNNER_TEMP/k.jks -alias gcompris -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KEY_PW" -keypass "$KEY_PW" -dname "CN=GCompris Turkmen trial"
+          fi
+          echo "ANDROID_KEYSTORE=$RUNNER_TEMP/k.jks" >> $GITHUB_ENV
+          echo "ANDROID_KEYSTORE_PASSWD=$KEY_PW" >> $GITHUB_ENV
+      - name: Build
+        run: |
+          export ANDROID_SDK_ROOT=$ANDROID_HOME ANDROID_NDK=$ANDROID_HOME/ndk/$NDK
+          export ANDROID_NDK_ROOT=$ANDROID_NDK QT_HOST_PATH=$HOME/qt/$QT/gcc_64
+          T=$HOME/qt/$QT/$QT_ARCH
+          mkdir build && cd build
+          cmake -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \
+            -DCMAKE_ANDROID_API=28 -DANDROID_PLATFORM=28 -DCMAKE_BUILD_TYPE=Release \
+            -DANDROID_ABI=$ABI -DQT_HOST_PATH=$QT_HOST_PATH \
+            -DCMAKE_FIND_ROOT_PATH=$T/lib/ -DCMAKE_PREFIX_PATH=$T/lib/cmake/Qt6 -Wno-dev \
+            -DUSE_16KB_PAGESIZE=ON -DQML_BOX2D_MODULE=submodule -DWITH_DOWNLOAD=OFF -DBUILD_SERVER=OFF \
+            "-DDOWNLOAD_ASSETS=words,music" ..
+          make -j$(nproc)
+          make getAssets
+          make apk_aligned_signed
+          cd ..
+          mkdir out
+          cp "$(find build/android-build -name '*signed-aligned*.apk' -size +5M | head -1)" out/GCompris-Turkmen-$ABI.apk
+      - name: Check the package
+        run: |
+          B=$ANDROID_HOME/build-tools/36.0.0
+          $B/apksigner verify --verbose out/*.apk
+          $B/aapt2 dump badging out/*.apk | grep -E "^package|sdkVersion|targetSdk|application-label:|native-code"
+          unzip -l out/*.apk > list.txt
+          grep gcompris_qt_tk.qm list.txt
+          grep data3/words list.txt
+          grep -i box2d list.txt
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: out }
+
+  try:
+    # Starts the package on an emulated phone and takes pictures
+    needs: android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: out }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir shots
+          cat > try.sh <<'S'
+          set -x
+          adb install -g out/*.apk || exit 1
+          adb logcat -c
+          adb shell monkey -p net.gcompris.full.tk -c android.intent.category.LAUNCHER 1
+          sleep 45
+          adb exec-out screencap -p > shots/1.png
+          adb shell input keyevent KEYCODE_BACK
+          sleep 8
+          adb exec-out screencap -p > shots/2.png
+          adb logcat -d > shots/log.txt
+          grep -iE "gcompris|FATAL|libc  " shots/log.txt | tail -60
+          adb shell pidof net.gcompris.full.tk
+          S
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          disk-size: 6G
+          script: bash try.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-pictures, path: shots }
+
+  release:
+    needs: [android, try]
+    if: ${{ !cancelled() && needs.android.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: all }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # one pre-release per platform, replaced by every build
+          gh release delete turkmen-android-trial --yes --cleanup-tag || true
+          gh release create turkmen-android-trial --prerelease --target "$GITHUB_SHA" \
+            --title "GCompris türkmen dilinde: synag wersiýasy (Android)" \
+            --notes "Resmi däl synag wersiýasy. Terjime maşyn bilen edildi we entek barlanylýar. / Неофициальная пробная версия: перевод машинный и ещё вычитывается. Based on GCompris (gcompris.net), AGPL-3.0; source code: this repository, branch turkmen." \
+            all/*.apk
