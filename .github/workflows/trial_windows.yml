@@ -55,7 +55,7 @@ jobs:
           Get-ChildItem build/share/GCompris/rcc/data3 -Recurse | Format-Table FullName, Length
           cd build
           cpack -G "NSIS;ZIP"
-          if ($LASTEXITCODE) { Get-Content _CPack_Packages\win64\NSIS\NSISOutput.log -Tail 40; exit 1 }
+          if ($LASTEXITCODE) { Get-Content _CPack_Packages\win64\NSIS\NSISOutput.log -Tail 40 -ErrorAction SilentlyContinue; exit 1 }
       - name: Start the packed program
         shell: pwsh
         run: |
@@ -64,6 +64,7 @@ jobs:
           Copy-Item (Get-ChildItem build -Filter *.zip) out/GCompris-Turkmen-Windows-portable.zip
           Expand-Archive out/GCompris-Turkmen-Windows-portable.zip test
           $exe = Get-ChildItem test -Recurse -Filter GCompris.exe | Select-Object -First 1
+          $py = (Get-Command python).Source
           # no Qt and no MinGW in PATH: only what is in the package
           $env:PATH = "C:\Windows\System32;C:\Windows"
           $env:QT_PLUGIN_PATH = ""; $env:QML2_IMPORT_PATH = ""; $env:QT_ROOT_DIR = ""
@@ -75,6 +76,9 @@ jobs:
           [Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size)
           $bmp.Save("$PWD\out\start.png")
           Get-Content out/start.log
+          & $py -m pip install -q pillow
+          New-Item -ItemType Directory shots | Out-Null; Copy-Item out/start.png shots/01.png
+          & $py .github/pics.py
           if ($p.HasExited) { throw "GCompris closed by itself, code $($p.ExitCode)" }
           Stop-Process $p
       - uses: actions/upload-artifact@v4
